@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Cache-Control" content="no-cache">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="mobile-web-app-capable" content="yes">
+
+        <link rel="apple-touch-icon" href="/uploads/2.logo.jpg">
+        <link rel="icon" href="/uploads/2.logo.jpg">
+
+        <title>Janet Wu | AI产品经理 & 策略运营专家</title>
+        <meta name="description" content="Janet Wu (吴晶) - AI产品经理/策略运营。左手策略运营，右手AI产品化。9年互联网深耕经验，擅长用AI Agent与自动化流重构业务逻辑。">
+
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Janet Wu | AI产品经理 & 策略运营专家">
+        <meta property="og:description" content="左手策略运营，右手AI产品化。9年互联网深耕经验，擅长用AI Agent与自动化流重构业务逻辑。">
+        <meta property="og:url" content="https://your-website-url.com">
+        <meta property="og:image" content="/uploads/1.头像.jpg">
+
+        <!-- Performance Optimizer -->
+        <script src="performance-optimizer.js"></script>
+
+        <!-- Homepage Dependencies (Tailwind, Fonts, Icons) -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Varela+Round&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+        <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+        
+        <!-- Digital Avatar -->
+        <link rel="stylesheet" href="digital-avatar.css">
+
+        <script>
+            // Tailwind Config for Cyberpunk Style
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+                        },
+                        colors: {
+                            cyber: {
+                                pink: '#FF006E',
+                                blue: '#00F0FF',
+                                purple: '#8A2BE2',
+                                bg: '#0A0A0A',
+                                dark: '#1a1a1a',
+                                card: 'rgba(20, 20, 20, 0.8)',
+                                text: '#FFFFFF',
+                                subtext: '#B0B0B0',
+                                green: '#39FF14',
+                            }
+                        },
+                        borderRadius: {
+                            'cyber': '0.5rem',
+                        },
+                        boxShadow: {
+                            'neon-pink': '0 0 20px rgba(255, 0, 110, 0.5), 0 0 40px rgba(255, 0, 110, 0.3)',
+                            'neon-blue': '0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.3)',
+                            'neon-purple': '0 0 20px rgba(138, 43, 226, 0.5), 0 0 40px rgba(138, 43, 226, 0.3)',
+                        },
+                        animation: {
+                            'glow-pulse': 'glow-pulse 2s ease-in-out infinite alternate',
+                        },
+                        keyframes: {
+                            'glow-pulse': {
+                                '0%': { boxShadow: '0 0 20px rgba(255, 0, 110, 0.5)' },
+                                '100%': { boxShadow: '0 0 30px rgba(255, 0, 110, 0.8), 0 0 60px rgba(0, 240, 255, 0.4)' },
+                            }
+                        }
+                    }
+                }
+            }
+        </script>
+
+        <style>
+            @font-face {
+                font-family: 'iconfont';
+                src: url('iconfont.ttf') format('truetype');
+            }
+
+            * {
+                user-select: none;
+            }
+
+            html, body {
+                overflow-x: hidden;
+                background-color: #0A0A0A;
+                margin: 0;
+                width: 100%;
+                min-height: 100vh;
+                position: relative;
+            }
+
+            /* Cyberpunk Background */
+            body {
+                background-image: url('/uploads/3.主背景动图.gif');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+            }
+
+            /* Background overlay for readability */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.85) 100%);
+                z-index: -1;
+            }
+
+            /* Hide canvas completely */
+            canvas {
+                display: none;
+            }
+
+            /* Advanced Frosted Glass Card Styles (Landing Page) */
+            .glass-card-intro {
+                position: absolute;
+                top: 25%;
+                left: 3%;
+                width: max-content;
+                max-width: 90vw;
+                padding: 30px 35px;
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(25px);
+                -webkit-backdrop-filter: blur(25px);
+                border: 1px solid rgba(229, 211, 165, 0.15);
+                border-radius: 8px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+                color: #F3E5AB;
+                font-family: "Montserrat", "Inter", -apple-system, sans-serif;
+                z-index: 50; /* Above canvas */
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                animation: card-appear 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+                pointer-events: auto;
+                white-space: nowrap;
+                transition: opacity 0.5s ease, transform 0.5s ease;
+            }
+
+            .glass-card-intro h1 {
+                font-family: "Microsoft YaHei", "微软雅黑", "Heiti SC", "SimHei", sans-serif;
+                font-size: 2.95rem;
+                font-weight: 700;
+                margin: 0 0 15px 0;
+                line-height: 1.1;
+                letter-spacing: 1px;
+                background: linear-gradient(135deg, #FFFFFF 10%, #F3E5AB 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                text-shadow: 0 2px 20px rgba(255, 248, 220, 0.4);
+            }
+
+            .glass-card-intro h1 span.prefix {
+                display: block;
+                font-size: 1.47rem;
+                font-weight: 700;
+                margin-bottom: 8px;
+                opacity: 0.95;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                background: none;
+                -webkit-text-fill-color: rgba(255, 248, 220, 0.95);
+            }
+
+            .glass-card-intro h1 span.siri {
+                font-family: "Inter", "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-weight: 800;
+                letter-spacing: 0px;
+                display: inline;
+                font-size: 1.05em;
+                margin-right: 8px;
+            }
+
+            .glass-card-intro p {
+                font-family: "Microsoft YaHei", "微软雅黑", "Heiti SC", "SimHei", sans-serif;
+                font-size: 1.15rem;
+                font-weight: 700;
+                margin: 10px 0 40px 0;
+                opacity: 0.9;
+                letter-spacing: 1.5px;
+                line-height: 1.6;
+                color: rgba(255, 248, 220, 0.95);
+            }
+
+            .glass-btn {
+                padding: 14px 45px;
+                background: rgba(229, 211, 165, 0.1);
+                border: 1px solid rgba(229, 211, 165, 0.4);
+                border-radius: 100px;
+                color: rgba(243, 229, 171, 1);
+                font-size: 0.95rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                font-family: "Microsoft YaHei", "微软雅黑", "Heiti SC", sans-serif;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                outline: none;
+            }
+
+            .glass-btn:hover {
+                background: rgba(229, 211, 165, 0.25);
+                border-color: rgba(229, 211, 165, 0.8);
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+                transform: translateY(-2px);
+            }
+
+            @keyframes card-appear {
+                0% { opacity: 0; transform: translateY(40px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+
+            /* --- FORCE OVERRIDE FOR MYSTERIOUS PORTAL STYLE --- */
+            /* Re-styling all 'clay' elements to match the Portal's Glassmorphism look */
+            
+            .clay-card, .bg-white, .bg-clay-bg {
+                /* Darker glass for better contrast */
+                background: rgba(15, 15, 20, 0.6) !important;
+                backdrop-filter: blur(20px) !important;
+                -webkit-backdrop-filter: blur(20px) !important;
+                /* Subtle premium border */
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+                border-radius: 1.5rem !important;
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37) !important;
+                color: #FFFFFF !important;
+            }
+            
+            /* Removed forced overlay background to allow user customization */
+
+            .clay-card:hover {
+                background: rgba(30, 30, 35, 0.7) !important;
+                border-color: rgba(255, 255, 255, 0.3) !important;
+                transform: translateY(-2px);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5) !important;
+            }
+            
+            /* Text Overrides - Clean & Crisp White */
+            .text-clay-text, .text-gray-900, .text-gray-800, h1, h2, h3, h4 {
+                color: #FFFFFF !important;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                font-weight: 700 !important;
+                letter-spacing: 0.5px;
+            }
+            
+            /* Secondary Text - Premium Gray/Silver */
+            .text-clay-subtext, .text-gray-500, .text-gray-600, .text-gray-400, p {
+                color: rgba(255, 255, 255, 0.7) !important;
+            }
+            
+            /* Accents - Retain Gold for highlights only */
+            .text-clay-blue, .text-blue-500 {
+                color: #F3E5AB !important; /* Gold accent instead of blue */
+            }
+
+            /* Button Overrides */
+            .clay-btn {
+                background: rgba(255, 255, 255, 0.1) !important;
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+                color: #FFFFFF !important;
+                box-shadow: none !important;
+                backdrop-filter: blur(4px);
+                transition: all 0.3s ease;
+            }
+            .clay-btn:hover {
+                background: rgba(255, 255, 255, 0.2) !important;
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.1) !important;
+                transform: translateY(-1px) !important;
+                border-color: rgba(255, 255, 255, 0.4) !important;
+            }
+            
+            /* Nav Container - Premium Glass Strip */
+            .nav-container {
+                background: rgba(10, 10, 12, 0.7) !important;
+                backdrop-filter: blur(25px) !important;
+                -webkit-backdrop-filter: blur(25px) !important;
+                border: 1px solid rgba(255, 255, 255, 0.08) !important;
+                border-radius: 100px !important; /* Pill shape */
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+            }
+
+            /* Nav Buttons */
+            .nav-btn {
+                color: rgba(255, 255, 255, 0.6) !important;
+                transition: all 0.3s ease;
+                border-radius: 100px !important;
+            }
+            .nav-btn:hover {
+                color: #FFFFFF !important;
+                background: rgba(255, 255, 255, 0.05) !important;
+            }
+            .nav-btn.active {
+                background: rgba(255, 255, 255, 0.1) !important;
+                color: #FFFFFF !important;
+                border: 1px solid rgba(255, 255, 255, 0.2) !important;
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.1) !important;
+            }
+
+            /* Redefine "Childish" Colorful Backgrounds to Premium Dark Glass with Tint */
+            /* These replace the solid pastel colors with dark glass + colored glow */
+            
+            .bg-clay-red, .bg-red-400 {
+                background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(0, 0, 0, 0.4)) !important;
+                border: 1px solid rgba(255, 107, 107, 0.3) !important;
+                box-shadow: 0 4px 15px rgba(255, 107, 107, 0.1) !important;
+                color: #ff8787 !important;
+            }
+            
+            .bg-clay-yellow, .bg-yellow-400 {
+                background: linear-gradient(135deg, rgba(254, 202, 87, 0.1), rgba(0, 0, 0, 0.4)) !important;
+                border: 1px solid rgba(254, 202, 87, 0.3) !important;
+                box-shadow: 0 4px 15px rgba(254, 202, 87, 0.1) !important;
+                color: #feca57 !important;
+            }
+            
+            .bg-clay-blue, .bg-blue-400 {
+                background: linear-gradient(135deg, rgba(72, 219, 251, 0.1), rgba(0, 0, 0, 0.4)) !important;
+                border: 1px solid rgba(72, 219, 251, 0.3) !important;
+                box-shadow: 0 4px 15px rgba(72, 219, 251, 0.1) !important;
+                color: #48dbfb !important;
+            }
+            
+            .bg-clay-green, .bg-green-400 {
+                background: linear-gradient(135deg, rgba(29, 209, 161, 0.1), rgba(0, 0, 0, 0.4)) !important;
+                border: 1px solid rgba(29, 209, 161, 0.3) !important;
+                box-shadow: 0 4px 15px rgba(29, 209, 161, 0.1) !important;
+                color: #1dd1a1 !important;
+            }
+            
+            /* Specific fix for white backgrounds to be dark glass */
+            .bg-white {
+                background: rgba(20, 20, 25, 0.6) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            }
+
+            /* Icon Overrides */
+            .clay-icon {
+                filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            }
+
+            /* Frame/Container Overrides */
+            .clay-frame {
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                box-shadow: inset 0 0 20px rgba(0,0,0,0.5) !important;
+                background: rgba(0,0,0,0.4) !important;
+            }
+            
+            /* Input/Form Overrides */
+            input, textarea, .clay-input {
+                background: rgba(0, 0, 0, 0.3) !important;
+                border: 1px solid rgba(255, 255, 255, 0.15) !important;
+                color: #FFFFFF !important;
+                border-radius: 8px !important;
+            }
+            input::placeholder {
+                color: rgba(255, 255, 255, 0.3) !important;
+            }
+            
+            /* Sidebar active state */
+            .nav-btn.active {
+                background: rgba(255, 255, 255, 0.15) !important;
+                color: #FFFFFF !important;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+                border-radius: 100px;
+            }
+
+
+            @media (max-width: 768px) {
+                .glass-card-intro {
+                    left: 50%;
+                    transform: translate(-50%, 0);
+                    width: 85vw;
+                    max-width: none;
+                    white-space: normal;
+                    padding: 25px 20px;
+                    align-items: center;
+                    text-align: center;
+                    animation-name: card-appear-mobile;
+                }
+                .glass-card-intro h1 { font-size: 2rem; }
+                .glass-card-intro h1 span.prefix { font-size: 1.1rem; }
+                .glass-card-intro p { font-size: 1rem; margin: 10px 0 30px 0; }
+                .glass-btn { padding: 12px 35px; font-size: 0.85rem; }
+            }
+
+            @keyframes card-appear-mobile {
+                0% { opacity: 0; transform: translate(-50%, 40px); }
+                100% { opacity: 1; transform: translate(-50%, 0); }
+            }
+
+            .hint-text {
+                position: fixed;
+                bottom: 15px;
+                right: 15px;
+                color: rgba(255, 255, 255, 0.95);
+                font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                pointer-events: none;
+                z-index: 50;
+                letter-spacing: 1px;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+                transition: opacity 0.5s ease;
+            }
+
+            /* --- HOMEPAGE OVERLAY STYLES --- */
+            #homepage-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                overflow-y: auto; /* Enable scrolling for content */
+                background-color: transparent; /* Transparent to show fluid */
+                display: none; /* Hidden initially */
+                opacity: 0;
+                transition: opacity 0.5s ease;
+            }
+
+            #homepage-overlay.active {
+                display: flex; /* Or block depending on layout */
+                opacity: 1;
+            }
+
+            /* Clay Styles (Scoped or Global) */
+            :root {
+                --bg-main: #2D2D2D;
+                --clay-base: #F5F0E6;
+                --clay-edge: #E8E0D5;
+                --clay-text: #4A4A4A;
+                --clay-highlight: #FAF7F2;
+            }
+
+            /* Homepage specific overrides */
+            .homepage-body {
+                font-family: "Varela Round", "Nunito", sans-serif;
+                color: var(--clay-base);
+                /* No background image, rely on Fluid */
+                width: 100%;
+                min-height: 100vh;
+            }
+
+            .clay-card {
+                background-color: var(--clay-base);
+                color: var(--clay-text);
+                border-radius: 20px;
+                border: 1px solid rgba(243, 229, 171, 0.4) !important; /* Pale Gold Border */
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 1px 2px rgba(0, 0, 0, 0.05);
+                position: relative;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .clay-card::after {
+                content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0.1;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+                pointer-events: none; z-index: 0;
+            }
+            .clay-card > * { position: relative; z-index: 1; }
+            .clay-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.05); z-index: 10; }
+            
+            .clay-btn {
+                background-color: var(--clay-base); color: var(--clay-text); border-radius: 14px; border: none;
+                box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06), inset 0 -1px 2px rgba(0, 0, 0, 0.04);
+                transition: all 0.2s ease; position: relative; overflow: hidden; z-index: 1;
+            }
+            .clay-btn::after {
+                content: ""; position: absolute; inset: 0; opacity: 0.05;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+                pointer-events: none; z-index: -1;
+            }
+            .clay-btn:active, .clay-btn.active { transform: translateY(2px); box-shadow: inset 0 2px 6px rgba(0,0,0,0.08); }
+            
+            /* Overridden by upper definitions - forcing dark mode styles here too */
+            .bg-clay-red, .bg-clay-yellow, .bg-clay-blue, .bg-clay-green {
+                border: 1px solid rgba(243, 229, 171, 0.4) !important;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+            .clay-frame, .clay-input {
+                background-color: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(243, 229, 171, 0.4) !important;
+                box-shadow: inset 0 2px 6px rgba(0,0,0,0.2); color: #fff; overflow: hidden;
+            }
+            .clay-icon {
+                color: rgba(255, 255, 255, 0.9) !important; 
+                filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+                transition: transform 0.2s, filter 0.2s;
+            }
+            .clay-icon:hover { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(255,255,255,0.8)); }
+            
+            .nav-container {
+                background: rgba(10, 10, 12, 0.7) !important; backdrop-filter: blur(25px) !important;
+                border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+            .nav-btn.active {
+                color: #fff !important; background: rgba(255,255,255,0.1) !important; box-shadow: 0 0 15px rgba(255,255,255,0.1); border-radius: 100px;
+            }
+            
+            /* Cursor Effects */
+            .cursor-dot, .cursor-dot-outline {
+                position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; z-index: 9999; pointer-events: none;
+            }
+            .cursor-dot { width: 12px; height: 12px; background-color: #ff6b6b; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+            .cursor-dot-outline { width: 40px; height: 40px; border: 4px solid rgba(255, 107, 107, 0.5); transition: width 0.2s, height 0.2s, background-color 0.2s; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+            .star { position: fixed; pointer-events: none; color: #feca57; z-index: 9999; animation: star-fade 0.8s ease-out forwards; font-family: "Phosphor"; }
+            @keyframes star-fade {
+                0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+                100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0) rotate(180deg); opacity: 0; }
+            }
+
+            /* Animations */
+            .fade-in { animation: fadeIn 0.4s ease-out; }
+            @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+            
+            /* Scrollbar */
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+            /* Back Button */
+            .back-to-fluid-btn {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 200;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.2);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.3s;
+                color: white;
+            }
+            .back-to-fluid-btn:hover {
+                background: rgba(255,255,255,0.4);
+                transform: scale(1.1);
+            }
+        </style>
+        <script>
+            window.ga=window.ga||function(){(ga.q=ga.q||[]).push(arguments)};ga.l=+new Date;
+            ga('create', 'UA-105392568-1', 'auto');
+            ga('send', 'pageview');
+        </script>
+        <script async src="https://www.google-analytics.com/analytics.js"></script>
+    </head>
+    <body>
+        <!-- Fluid Canvas (Background) -->
+        <canvas></canvas>
+
+        <!-- Intro Card (Initial View) -->
+        <div class="glass-card-intro" id="intro-card">
+            <h1><span class="prefix">欢迎来到</span><span class="siri">JanetWu</span>创造的世界！</h1>
+            <p>欢迎光临我的AI宇宙</p>
+            <button class="glass-btn" id="btn-enter-homepage">My world</button>
+        </div>
+
+        <div class="hint-text" id="hint-text">单击并滑动鼠标，您将看到有意思的现象。</div>
+
+        <!-- Homepage Overlay (Hidden Content) -->
+        <div id="homepage-overlay" class="flex flex-col selection:bg-clay-yellow selection:text-clay-text" style="display: none;">
+            <!-- Back Button -->
+            <button class="back-to-fluid-btn md:hidden" id="btn-back-mobile">
+                <i class="ph-bold ph-arrow-left text-xl"></i>
+            </button>
+
+            <!-- SVG Filters -->
+            <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1">
+                <defs>
+                    <filter id="squiggly">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise" />
+                        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
+                    </filter>
+                </defs>
+            </svg>
+
+            <!-- 装饰背景 (Optional, slightly visible over fluid) -->
+            <!-- <div class="fixed top-[-10%] right-[-5%] w-[500px] h-[500px] bg-clay-blue/10 rounded-full blur-3xl -z-10 pointer-events-none"></div> -->
+            <!-- <div class="fixed bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-clay-yellow/10 rounded-full blur-3xl -z-10 pointer-events-none"></div> -->
+
+            <!-- 顶部导航栏 (Desktop/Tablet) -->
+            <nav class="sticky top-4 z-40 p-4 md:px-8 flex justify-center pointer-events-none">
+                <div class="nav-container pointer-events-auto flex items-center gap-6 md:gap-12 min-w-[60%] justify-between">
+                    <!-- Logo / Back -->
+                    <div class="flex items-center gap-3 cursor-pointer" id="btn-back-logo">
+                        <div class="w-12 h-12 rounded-full clay-btn flex items-center justify-center text-white font-black text-2xl shadow-inner border-2 border-white/10 hover:border-white/30 transition-colors">
+                            M
+                        </div>
+                        <span class="text-2xl font-black hidden md:block tracking-tight text-clay-text drop-shadow-sm">MySpace</span>
+                    </div>
+
+                    <!-- Nav Links (Desktop) -->
+                    <div class="hidden md:flex items-center gap-4">
+                        <button onclick="switchTab('home')" class="nav-btn active px-5 py-2.5 font-bold text-base flex items-center gap-2 hover:scale-105" data-tab="home">
+                            <i class="ph-bold ph-house clay-icon"></i> 首页
+                        </button>
+                        <button onclick="switchTab('portfolio')" class="nav-btn px-5 py-2.5 font-bold text-base flex items-center gap-2 hover:scale-105" data-tab="portfolio">
+                            <i class="ph-bold ph-briefcase clay-icon"></i> 产品
+                        </button>
+                        <button onclick="switchTab('tools')" class="nav-btn px-5 py-2.5 font-bold text-base flex items-center gap-2 hover:scale-105" data-tab="tools">
+                            <i class="ph-bold ph-wrench clay-icon"></i> 工具
+                        </button>
+                        <button onclick="switchTab('articles')" class="nav-btn px-5 py-2.5 font-bold text-base flex items-center gap-2 hover:scale-105" data-tab="articles">
+                            <i class="ph-bold ph-article clay-icon"></i> 文章
+                        </button>
+                    </div>
+
+                    <!-- Right Controls -->
+                    <div class="flex items-center gap-4">
+                        <!-- Digital Avatar -->
+                        <div id="digital-avatar-nav" class="cursor-pointer" title="点击与数字分身对话">
+                            <div class="avatar-frame-nav">
+                                <img src="/logo.png" alt="数字分身" id="avatar-image-nav" class="avatar-image-nav">
+                            </div>
+                        </div>
+                        <button onclick="toggleMusic()" class="clay-btn w-12 h-12 rounded-full flex items-center justify-center text-clay-text relative border-2 border-white/10 hover:border-white/30 transition-colors">
+                            <i id="nav-music-icon" class="ph-bold ph-music-note text-xl clay-icon"></i>
+                            <span id="music-indicator" class="hidden absolute top-0 right-0 w-3 h-3 bg-green-400 rounded-full border-2 border-white animate-ping"></span>
+                        </button>
+                        <button onclick="openSettings()" class="clay-btn w-12 h-12 rounded-full flex items-center justify-center text-clay-subtext hover:text-white border-2 border-white/10 hover:border-white/30 transition-colors">
+                            <i class="ph-bold ph-gear text-xl clay-icon"></i>
+                        </button>
+                        <!-- Mobile Menu Button -->
+                        <button onclick="toggleMobileMenu()" class="md:hidden clay-btn w-12 h-12 rounded-full flex items-center justify-center text-clay-subtext hover:text-white border-2 border-white/10 hover:border-white/30 transition-colors">
+                            <i class="ph-bold ph-list text-xl clay-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Overlay -->
+            <div id="mobile-menu-overlay" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-xl hidden flex-col items-center justify-center space-y-8 opacity-0 transition-all duration-300 transform scale-95">
+                <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+                    <i class="ph-bold ph-x text-2xl"></i>
+                </button>
+                <div class="flex flex-col items-center gap-6 w-full max-w-xs">
+                     <button onclick="switchTab('home'); toggleMobileMenu()" class="text-2xl font-bold text-white/80 hover:text-white hover:scale-110 transition-all flex items-center gap-3">
+                        <i class="ph-bold ph-house text-clay-blue"></i> 首页
+                     </button>
+                     <button onclick="switchTab('portfolio'); toggleMobileMenu()" class="text-2xl font-bold text-white/80 hover:text-white hover:scale-110 transition-all flex items-center gap-3">
+                        <i class="ph-bold ph-briefcase text-clay-yellow"></i> 产品
+                     </button>
+                     <button onclick="switchTab('tools'); toggleMobileMenu()" class="text-2xl font-bold text-white/80 hover:text-white hover:scale-110 transition-all flex items-center gap-3">
+                        <i class="ph-bold ph-wrench text-blue-400"></i> 工具
+                     </button>
+                     <button onclick="switchTab('articles'); toggleMobileMenu()" class="text-2xl font-bold text-white/80 hover:text-white hover:scale-110 transition-all flex items-center gap-3">
+                        <i class="ph-bold ph-article text-purple-400"></i> 文章
+                     </button>
+                </div>
+            </div>
+
+            <!-- Main Content Container -->
+            <div class="flex-1 flex flex-col md:flex-row gap-8 p-4 md:px-12 md:pb-12 mt-4 max-w-[1600px] mx-auto w-full">
+                
+                <!-- Left Content (2/3) -->
+                <main id="main-content" class="flex-1 overflow-y-visible no-scrollbar pb-24 md:pb-0">
+                    
+                    <div id="tab-home" class="tab-content fade-in space-y-8">
+                        <!-- Welcome Card -->
+                        <div class="clay-card p-10 bg-white relative overflow-hidden">
+                            <!-- 莲花鹿图标 -->
+                            <img src="/uploads/lotus-deer-icon .png" alt="莲花鹿" class="absolute -right-8 -bottom-8 w-56 h-56 object-contain transform rotate-12" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));" />
+                            
+                            <h1 class="text-4xl font-black mb-4 text-clay-text tracking-tight clay-icon" style="filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));">你好，我是JanetWu! </h1>
+                            <p id="welcome-text" class="text-clay-subtext text-xl leading-relaxed max-w-2xl font-bold">
+                        欢迎来到我的个人主页。这里展示了我的文章和开发项目。
+                    </p>
+                            <!-- 按钮已删除 -->
+                        </div>
+
+                        <!-- 自定义卡片区域 (3个水平排列) -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- 卡片1 -->
+                            <div id="custom-card-1" class="clay-card group cursor-pointer hover:-translate-y-2 transition-all duration-300 overflow-hidden relative h-48" onclick="window.open(window.customCards?.[0]?.link || '#', '_blank')">
+                                <!-- 背景图 -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-blue-600" id="custom-card-1-bg" style="background-image: url(''); background-size: cover; background-position: center;"></div>
+                                <!-- 遮罩层（可通过设置面板调整透明度）-->
+                                <div class="absolute inset-0 transition-all" id="custom-card-1-mask" style="background-color: rgba(0, 0, 0, 0);"></div>
+                                <!-- 内容 -->
+                                <div class="relative h-full flex flex-col justify-end items-start p-6 text-left">
+                                    <div class="mb-3" id="custom-card-1-icon-container">
+                                        <div class="text-6xl drop-shadow-lg" id="custom-card-1-icon"></div>
+                                    </div>
+                                    <h3 class="text-xl font-black text-white drop-shadow-md mb-2" id="custom-card-1-title">作品集云文档</h3>
+                                    <p class="text-sm text-white/90 font-bold" id="custom-card-1-desc">点击查看完整作品</p>
+                                </div>
+                            </div>
+
+                            <!-- 卡片2 -->
+                            <div id="custom-card-2" class="clay-card group cursor-pointer hover:-translate-y-2 transition-all duration-300 overflow-hidden relative h-48" onclick="window.open(window.customCards?.[1]?.link || '#', '_blank')">
+                                <!-- 背景图 -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-purple-400 to-purple-600" id="custom-card-2-bg" style="background-image: url(''); background-size: cover; background-position: center;"></div>
+                                <!-- 遮罩层（可通过设置面板调整透明度）-->
+                                <div class="absolute inset-0 transition-all" id="custom-card-2-mask" style="background-color: rgba(0, 0, 0, 0);"></div>
+                                <!-- 内容 -->
+                                <div class="relative h-full flex flex-col justify-end items-start p-6 text-left">
+                                    <div class="mb-3" id="custom-card-2-icon-container">
+                                        <div class="text-6xl drop-shadow-lg" id="custom-card-2-icon"></div>
+                                    </div>
+                                    <h3 class="text-xl font-black text-white drop-shadow-md mb-2" id="custom-card-2-title">AI治愈视频作品</h3>
+                                    <p class="text-sm text-white/90 font-bold" id="custom-card-2-desc">点击查看视频作品</p>
+                                </div>
+                            </div>
+
+                            <!-- 卡片3 -->
+                            <div id="custom-card-3" class="clay-card group cursor-pointer hover:-translate-y-2 transition-all duration-300 overflow-hidden relative h-48" onclick="window.open(window.customCards?.[2]?.link || '#', '_blank')">
+                                <!-- 背景图 -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600" id="custom-card-3-bg" style="background-image: url(''); background-size: cover; background-position: center;"></div>
+                                <!-- 遮罩层（可通过设置面板调整透明度）-->
+                                <div class="absolute inset-0 transition-all" id="custom-card-3-mask" style="background-color: rgba(0, 0, 0, 0);"></div>
+                                <!-- 内容 -->
+                                <div class="relative h-full flex flex-col justify-end items-start p-6 text-left">
+                                    <div class="mb-3" id="custom-card-3-icon-container">
+                                        <div class="text-6xl drop-shadow-lg" id="custom-card-3-icon"></div>
+                                    </div>
+                                    <h3 class="text-xl font-black text-white drop-shadow-md mb-2" id="custom-card-3-title">证书云文档</h3>
+                                    <p class="text-sm text-white/90 font-bold" id="custom-card-3-desc">点击查看证书</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Me Card -->
+                        <div class="clay-card p-8 relative overflow-hidden flex flex-col gap-8">
+                            <!-- Header -->
+                            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <h2 class="text-2xl font-black flex items-center gap-3 text-white drop-shadow-md clay-icon">
+                                    <span class="w-4 h-10 bg-clay-blue rounded-full block shadow-lg border-2 border-white/20"></span> 
+                                    联系我
+                                </h2>
+                                <p class="text-clay-subtext font-bold text-lg opacity-90">
+                                    扫码关注我的社交账号，获取最新动态 ✨
+                                </p>
+                            </div>
+                            
+                            <!-- Content Container: Image Left, Info Right -->
+                            <div class="flex flex-col xl:flex-row gap-6 items-stretch h-auto xl:h-64">
+                                <!-- Image Section (Left) - Wide & Flat -->
+                                <div class="w-full xl:w-2/3 h-64 xl:h-full rounded-2xl overflow-hidden shadow-lg border-2 border-white/10 shrink-0 relative group bg-black/20">
+                                    <!-- Use object-contain to ensure the full banner is visible without cropping -->
+                                     <img id="contact-card-img" src="uploads/contact_qr_banner.png" alt="Contact QR Codes" class="w-full h-full object-contain object-center hover:scale-[1.02] transition-transform duration-700">
+                                 </div>
+
+                                <!-- Contact Info Section (Right) - Compact & Vertical -->
+                                <div id="contact-info-list" class="w-full xl:w-1/3 flex flex-col justify-start py-1 gap-3">
+                                     <!-- JS Rendered -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Tab -->
+                    <div id="tab-portfolio" class="tab-content hidden fade-in">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-black text-white drop-shadow-md">我的产品</h2>
+                            <div class="flex flex-wrap gap-2 text-sm font-bold">
+                                <button class="px-3 py-1 bg-clay-blue text-white rounded-lg shadow-sm">全部</button>
+                                <button class="px-3 py-1 bg-white text-clay-subtext rounded-lg hover:bg-gray-50">Web</button>
+                                <button class="px-3 py-1 bg-white text-clay-subtext rounded-lg hover:bg-gray-50">App</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="portfolio-grid"></div>
+                    </div>
+
+                    <!-- Video Tab -->
+                    <div id="tab-video" class="tab-content hidden fade-in">
+                        <h2 class="text-2xl font-black mb-6 text-white drop-shadow-md">视频创作</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6" id="video-grid"></div>
+                    </div>
+
+                    <!-- Gallery Tab -->
+                    <div id="tab-gallery" class="tab-content hidden fade-in">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-black mb-4 text-white drop-shadow-md">手绘区</h2>
+                            <div class="columns-2 md:columns-3 gap-4 space-y-4" id="gallery-hand-drawn"></div>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-black mb-4 text-white drop-shadow-md">制图区</h2>
+                            <div class="columns-2 md:columns-3 gap-4 space-y-4" id="gallery-digital"></div>
+                        </div>
+                    </div>
+
+                    <!-- Articles Tab -->
+                    <div id="tab-articles" class="tab-content hidden fade-in">
+                        <h2 class="text-2xl font-black mb-6 text-white drop-shadow-md">我的文章</h2>
+                        <div class="space-y-4" id="articles-grid"></div>
+                    </div>
+
+                    <!-- Certificates Tab -->
+                    <div id="tab-certificates" class="tab-content hidden fade-in">
+                        <h2 class="text-2xl font-black mb-6 text-white drop-shadow-md">证书资质</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="certificates-grid"></div>
+                    </div>
+
+                    <!-- Tools Tab -->
+                    <div id="tab-tools" class="tab-content hidden fade-in">
+                         <div class="clay-card p-6 md:p-8 text-center">
+                            <div class="inline-flex p-6 rounded-full bg-clay-bg mb-4 shadow-inner">
+                                <i class="ph-duotone ph-wrench text-4xl text-clay-subtext"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-clay-text">常用工具清单</h2>
+                            <p class="text-clay-subtext mt-2">这里列出了我日常开发和设计使用的高效工具。</p>
+                            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 text-left" id="tools-grid"></div>
+                         </div>
+                    </div>
+                </main>
+
+                <!-- Right Sidebar (1/3) -->
+                <aside class="w-full md:w-80 lg:w-96 shrink-0 flex flex-col gap-6 pb-24 md:pb-0">
+                    <div class="clay-card p-6 flex flex-col items-center text-center relative overflow-visible">
+                        <div class="w-28 h-28 rounded-2xl mb-4 relative mx-auto" style="background: linear-gradient(145deg, #f5f0e6, #e8e0d5); border: 2px solid rgba(212, 175, 55, 0.6); box-shadow: 0 4px 12px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,215,0,0.3), 0 0 0 1px rgba(212,175,55,0.4); padding: 3px;">
+                            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/057cbb35c4f74a1fb2dcb57ba7893bc0.jpeg~tplv-a9rns2rl98-image_raw_b.png?lk3s=8e244e95&rcl=2026012710040714EB4F9B6182F718D347&rrcfp=ddbb2dc7&x-expires=2084839458&x-signature=9p0Fzs7LMOkOdDRXGCU4bwnt8ko%3D" alt="Avatar" class="w-full h-full object-cover rounded-xl" id="avatar-image" style="border-radius: 0.75rem;">
+                        </div>
+                        <h2 class="text-2xl font-black text-clay-text">JanetWu</h2>
+                        <span class="mt-2 px-3 py-1 bg-clay-blue/20 text-clay-blue text-xs font-bold rounded-full border border-clay-blue/30">
+                            项目经理&AI Builder
+                        </span>
+                        <p class="text-sm text-clay-subtext mt-4 leading-relaxed" id="sidebar-intro-text">
+                            热衷于创造有趣、温暖的交互体验。<br>
+                            喜欢像素画、LoFi 音乐和开源。
+                        </p>
+                        <!-- 社交链接已删除，使用下方的联系方式文本 -->
+                    </div>
+
+                    <div class="clay-card p-5">
+                        <h3 class="font-bold text-sm text-clay-subtext uppercase tracking-wider mb-4 ml-1">Skillset</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">RAG</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">Prompt Engineering</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">Vibe Coding</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-pink-600 to-red-500 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">AI Agent Dev</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-green-500 to-emerald-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">Growth Hacking</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">Product Mgmt</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-blue-500 to-cyan-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">User Operations</span>
+                            <span class="px-3 py-1.5 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg text-sm font-bold text-white shadow-sm clay-btn">Web Dev</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Floating Player -->
+            <div id="floating-player" class="hidden md:block fixed bottom-8 right-8 z-[160] w-64 cursor-move transition-shadow hover:shadow-2xl">
+                <div class="clay-card p-3 bg-white/90 backdrop-blur border-2 border-white shadow-xl">
+                    <div class="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-3 opacity-50"></div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-clay-text rounded-lg shadow-inner overflow-hidden relative clay-frame shrink-0">
+                                <img id="player-cover" src="https://picsum.photos/id/39/200/200" class="w-full h-full object-cover opacity-80 pointer-events-none">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h3 id="player-title" class="font-bold text-clay-text truncate text-xs">Waiting For You</h3>
+                            <p id="player-artist" class="text-[10px] text-clay-subtext truncate">Lofi Chill</p>
+                        </div>
+                    </div>
+                    <div class="mb-3 group cursor-pointer" onclick="seekAudio(event)">
+                        <div class="h-2 bg-clay-bg rounded-full shadow-inner overflow-hidden border border-white/50">
+                            <div id="player-progress" class="h-full w-0 bg-clay-green rounded-full transition-all duration-100"></div>
+                        </div>
+                        <div class="flex justify-between text-[8px] text-clay-subtext mt-1 font-bold">
+                            <span id="player-current-time">0:00</span>
+                            <span id="player-duration">0:00</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between px-4">
+                        <button onclick="prevTrack()" class="clay-btn w-8 h-8 rounded-full flex items-center justify-center text-clay-subtext hover:bg-gray-100">
+                            <i class="ph-bold ph-skip-back clay-icon text-lg"></i>
+                        </button>
+                        <button onclick="toggleMusic()" class="clay-btn w-10 h-10 rounded-full bg-clay-green text-white flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+                            <i id="player-play-icon" class="ph-fill ph-play text-lg ml-0.5 clay-icon"></i>
+                        </button>
+                        <button onclick="nextTrack()" class="clay-btn w-8 h-8 rounded-full flex items-center justify-center text-clay-subtext hover:bg-gray-100">
+                            <i class="ph-bold ph-skip-forward clay-icon text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Player Bar (Collapsible) -->
+            <div id="mobile-player-bar" class="hidden md:hidden fixed bottom-4 right-4 z-50 transition-all duration-300">
+                <!-- Mini Player (Collapsed State) -->
+                <div id="mobile-player-mini" class="clay-card w-14 h-14 rounded-full bg-clay-green shadow-2xl flex items-center justify-center cursor-pointer border-2 border-white/20 active:scale-95 transition-transform" onclick="toggleMobilePlayer()">
+                    <i id="mobile-player-mini-icon" class="ph-fill ph-play text-white text-2xl"></i>
+                </div>
+                
+                <!-- Full Player (Expanded State) -->
+                <div id="mobile-player-full" class="hidden clay-card p-3 bg-white/95 backdrop-blur shadow-2xl border border-white/50 rounded-2xl w-[calc(100vw-2rem)] max-w-sm">
+                    <!-- Header with Close Button -->
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3 overflow-hidden flex-1">
+                            <div class="w-10 h-10 rounded-lg bg-gray-200 overflow-hidden shrink-0 clay-frame">
+                                <img id="mobile-player-cover" src="https://picsum.photos/id/39/200/200" class="w-full h-full object-cover">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 id="mobile-player-title" class="font-bold text-sm truncate text-clay-text">Waiting For You</h3>
+                                <p class="text-xs text-clay-subtext">Lofi Chill</p>
+                            </div>
+                        </div>
+                        <button onclick="event.stopPropagation(); toggleMobilePlayer()" class="clay-btn w-8 h-8 rounded-full bg-gray-100 text-clay-text flex items-center justify-center shrink-0 ml-2 hover:bg-gray-200 active:scale-95 transition-all">
+                            <i class="ph-bold ph-caret-down text-lg"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="mb-3 group cursor-pointer" onclick="seekAudio(event)">
+                        <div class="h-2 bg-clay-bg rounded-full shadow-inner overflow-hidden border border-white/50">
+                            <div id="mobile-player-progress" class="h-full w-0 bg-clay-green rounded-full transition-all duration-100"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-clay-subtext mt-1 font-bold">
+                            <span id="mobile-player-current-time">0:00</span>
+                            <span id="mobile-player-duration">0:00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="flex items-center justify-center gap-4">
+                        <button onclick="prevTrack()" class="clay-btn w-10 h-10 rounded-full bg-gray-100 text-clay-text flex items-center justify-center hover:bg-gray-200 active:scale-95 transition-all">
+                            <i class="ph-bold ph-skip-back clay-icon text-lg"></i>
+                        </button>
+                        <button onclick="toggleMusic()" class="clay-btn w-12 h-12 rounded-full bg-clay-green text-white flex items-center justify-center shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                            <i id="mobile-player-play-icon" class="ph-fill ph-play clay-icon text-xl"></i>
+                        </button>
+                        <button onclick="nextTrack()" class="clay-btn w-10 h-10 rounded-full bg-gray-100 text-clay-text flex items-center justify-center hover:bg-gray-200 active:scale-95 transition-all">
+                            <i class="ph-bold ph-skip-forward clay-icon text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Modal -->
+            <div id="password-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/50 backdrop-blur-md opacity-0 transition-opacity duration-300">
+                <div class="clay-card p-8 bg-white max-w-sm w-full transform scale-95 transition-transform duration-300 text-center">
+                    <div class="w-16 h-16 bg-clay-red rounded-full flex items-center justify-center text-white text-3xl mx-auto mb-4 shadow-lg">
+                        <i class="ph-bold ph-lock-key"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2 text-clay-text">身份验证</h3>
+                    <p class="text-clay-subtext mb-6 text-sm">请输入管理员密码以进入设置面板</p>
+                    <input type="password" id="settings-password-input" class="clay-input w-full px-4 py-3 mb-4 text-center font-bold tracking-widest" placeholder="••••••" onkeydown="if(event.key==='Enter') checkPassword()">
+                    <div class="flex gap-3">
+                        <button onclick="closePasswordModal()" class="clay-btn flex-1 py-3 text-clay-subtext font-bold hover:bg-gray-100">取消</button>
+                        <button onclick="checkPassword()" class="clay-btn flex-1 py-3 bg-clay-blue text-white font-bold hover:brightness-110">确认</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Modal (Copied from Homepage) -->
+            <div id="settings-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/30 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+                <div class="clay-card w-full max-w-4xl h-[80vh] flex overflow-hidden transform scale-95 transition-transform duration-300 m-4 p-0">
+                    <!-- Sidebar -->
+                    <div class="w-64 bg-clay-bg border-r border-clay-edge p-6 flex flex-col gap-2 shrink-0 overflow-y-auto">
+                        <h2 class="text-xl font-black mb-6 px-2 text-white">设置面板</h2>
+                        <button onclick="switchSettingsTab('general')" class="settings-tab-btn active w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="general">
+                            <i class="ph-bold ph-sliders-horizontal mr-2"></i> 通用设置
+                        </button>
+                        <button onclick="switchSettingsTab('articles')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="articles">
+                            <i class="ph-bold ph-article mr-2"></i> 文章管理
+                        </button>
+                        <button onclick="switchSettingsTab('portfolio')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="portfolio">
+                            <i class="ph-bold ph-briefcase mr-2"></i> 产品管理
+                        </button>
+                        <button onclick="switchSettingsTab('tools')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="tools">
+                            <i class="ph-bold ph-wrench mr-2"></i> 工具管理
+                        </button>
+                        <button onclick="switchSettingsTab('avatar')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="avatar">
+                            <i class="ph-bold ph-user-circle-gear mr-2"></i> 数字分身
+                        </button>
+                        <button onclick="switchSettingsTab('custom-cards')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="custom-cards">
+                            <i class="ph-bold ph-cards mr-2"></i> 云文档卡片
+                        </button>
+                        <button onclick="switchSettingsTab('deploy')" class="settings-tab-btn w-full text-left px-4 py-3 rounded-xl font-bold text-gray-300 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="deploy">
+                            <i class="ph-bold ph-rocket-launch mr-2"></i> 发布上线
+                        </button>
+                        
+                        <div class="mt-auto pt-4">
+                            <button onclick="closeSettings()" class="clay-btn w-full py-3 bg-red-500/20 text-red-200 rounded-xl font-bold border border-red-500/30 hover:bg-red-500/40">
+                                关闭
+                            </button>
+                        </div>
+                    </div>
+        
+                    <!-- Content -->
+                    <div class="flex-1 overflow-y-auto p-8 bg-white/50 relative">
+                        
+                        <!-- General Tab -->
+                        <div id="settings-general" class="settings-content space-y-8">
+                            <h3 class="text-2xl font-black mb-6">通用与外观</h3>
+                            <!-- Bg Color -->
+                            <div>
+                                <h4 class="font-bold mb-3">背景设置</h4>
+                                <p class="text-xs text-gray-500 mb-2">选择背景颜色或点击 "Fluid" 使用首页流体背景</p>
+                                <div class="grid grid-cols-6 gap-4">
+                                    <button onclick="updateHomepageConfig('backgroundColor', 'transparent'); updateHomepageConfig('backgroundImage', '');" class="aspect-square rounded-xl bg-gray-200 shadow-inner border-2 border-transparent focus:border-clay-blue flex items-center justify-center relative overflow-hidden group" title="使用流体背景">
+                                        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000); background-size: 10px 10px; background-position: 0 0, 5px 5px;"></div>
+                                        <span class="text-[10px] font-black text-gray-500 relative z-10 group-hover:scale-110 transition-transform">Fluid</span>
+                                    </button>
+                                    <button onclick="updateHomepageConfig('backgroundColor', '#2D2D2D')" class="aspect-square rounded-xl bg-[#2D2D2D] shadow-inner border-2 border-transparent focus:border-clay-blue"></button>
+                                    <button onclick="updateHomepageConfig('backgroundColor', '#f0f2f5')" class="aspect-square rounded-xl bg-[#f0f2f5] shadow-inner border-2 border-transparent focus:border-clay-blue"></button>
+                                    <button onclick="updateHomepageConfig('backgroundColor', '#fff0f0')" class="aspect-square rounded-xl bg-[#fff0f0] shadow-inner border-2 border-transparent focus:border-clay-blue"></button>
+                                    <button onclick="updateHomepageConfig('backgroundColor', '#f0f8ff')" class="aspect-square rounded-xl bg-[#f0f8ff] shadow-inner border-2 border-transparent focus:border-clay-blue"></button>
+                                    <button onclick="updateHomepageConfig('backgroundColor', '#e0f7fa')" class="aspect-square rounded-xl bg-[#e0f7fa] shadow-inner border-2 border-transparent focus:border-clay-blue"></button>
+                                </div>
+                            </div>
+                            <!-- Bg Image -->
+                            <div>
+                                <h4 class="font-bold mb-3">背景图片</h4>
+                                <div class="flex gap-4">
+                                     <input type="text" id="bg-img-input" placeholder="输入图片 URL" class="clay-input flex-1 px-4 py-2" onchange="updateHomepageConfig('backgroundImage', this.value)">
+                                     <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl cursor-pointer whitespace-nowrap">
+                                         上传 <input type="file" class="hidden" onchange="uploadFile(this.files[0], 'image', (url) => { updateHomepageConfig('backgroundImage', url); document.getElementById('bg-img-input').value = url; })">
+                                     </label>
+                                </div>
+                                <!-- Bg Fill Style -->
+                                <div class="mt-4">
+                                    <h4 class="font-bold mb-2 text-sm text-gray-500">图片填充方式</h4>
+                                    <div class="grid grid-cols-4 gap-2">
+                                        <button onclick="updateHomepageConfig('backgroundSize', 'cover')" class="clay-btn px-2 py-2 text-xs font-bold bg-gray-100 hover:bg-clay-blue hover:text-white transition-colors rounded-lg">全屏铺满</button>
+                                        <button onclick="updateHomepageConfig('backgroundSize', 'contain')" class="clay-btn px-2 py-2 text-xs font-bold bg-gray-100 hover:bg-clay-blue hover:text-white transition-colors rounded-lg">完整显示</button>
+                                        <button onclick="updateHomepageConfig('backgroundSize', '100% 100%')" class="clay-btn px-2 py-2 text-xs font-bold bg-gray-100 hover:bg-clay-blue hover:text-white transition-colors rounded-lg">拉伸填充</button>
+                                        <button onclick="updateHomepageConfig('backgroundSize', 'auto')" class="clay-btn px-2 py-2 text-xs font-bold bg-gray-100 hover:bg-clay-blue hover:text-white transition-colors rounded-lg">原图平铺</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Music -->
+                            <div>
+                                <h4 class="font-bold mb-3">背景音乐</h4>
+                                <div class="clay-card p-4 flex items-center gap-4 bg-white">
+                                    <div class="w-12 h-12 rounded-full bg-clay-green flex items-center justify-center text-white">
+                                        <i class="ph-fill ph-music-note text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-bold text-sm" id="settings-music-title">Current Song</p>
+                                        <p class="text-xs text-clay-subtext" id="settings-music-artist">Artist</p>
+                                    </div>
+                                    <label class="clay-btn px-4 py-2 bg-gray-100 text-clay-text rounded-xl text-xs font-bold cursor-pointer hover:bg-gray-200">
+                                        更换 <input type="file" accept="audio/*" class="hidden" onchange="console.log('Music selected:', this.files[0]); uploadFile(this.files[0], 'audio', (url, file) => { 
+                                            console.log('Music upload success:', url);
+                                            const music = { src: url, title: file.name.replace(/\.[^/.]+$/, ''), artist: 'Unknown' };
+                                            updateHomepageConfig('music', music);
+                                        }); this.value='';">
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Avatar -->
+                            <div>
+                                <h4 class="font-bold mb-3">头像设置</h4>
+                                <div class="clay-card p-4 flex items-center gap-4 bg-white">
+                                    <div class="w-12 h-12 rounded-full bg-gray-200 overflow-hidden shadow-inner clay-frame shrink-0">
+                                         <img id="settings-avatar-preview" src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc_gen_image/057cbb35c4f74a1fb2dcb57ba7893bc0.jpeg~tplv-a9rns2rl98-image_raw_b.png?lk3s=8e244e95&rcl=2026012710040714EB4F9B6182F718D347&rrcfp=ddbb2dc7&x-expires=2084839458&x-signature=9p0Fzs7LMOkOdDRXGCU4bwnt8ko%3D" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="font-bold text-sm truncate">当前头像</p>
+                                        <p class="text-xs text-clay-subtext">支持 jpg, png, gif</p>
+                                    </div>
+                                    <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl text-xs font-bold cursor-pointer hover:brightness-110 shrink-0">
+                                        更换 <input type="file" accept="image/*" class="hidden" onchange="uploadFile(this.files[0], 'image', (url) => { 
+                                            updateHomepageConfig('avatar', url);
+                                            const preview = document.getElementById('settings-avatar-preview');
+                                            if(preview) preview.src = url;
+                                        }); this.value='';">
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Contact Info Text -->
+                            <div class="pt-4 border-t border-gray-200">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h4 class="font-bold">联系方式 (文本)</h4>
+                                    <button onclick="addContactItem()" class="clay-btn px-3 py-1 bg-clay-blue text-white rounded-lg text-xs font-bold hover:brightness-110 transition-all">+ 添加方式</button>
+                                </div>
+                                <div id="settings-contact-list" class="space-y-3">
+                                    <!-- JS Rendered -->
+                                </div>
+                            </div>
+
+
+                            <!-- Intro Text (侧边栏头像下的简介) -->
+                            <div class="pt-4 border-t border-gray-200">
+                                <h4 class="font-bold mb-3">侧边栏简介文字 <span class="text-xs text-clay-subtext font-normal">(头像下方显示)</span></h4>
+                                <textarea id="input-intro-text" class="clay-input w-full px-3 py-2 text-sm h-24 resize-none" placeholder="输入介绍文字，换行将自动保留" oninput="updateIntroText(this.value)"></textarea>
+                            </div>
+
+                            <!-- Welcome Text (首页中间欢迎卡片) -->
+                            <div class="pt-4 border-t border-gray-200">
+                                <h4 class="font-bold mb-3">首页欢迎文字 <span class="text-xs text-clay-subtext font-normal">(首页中间大卡片)</span></h4>
+                                <textarea id="input-welcome-text" class="clay-input w-full px-3 py-2 text-sm h-24 resize-none" placeholder="输入欢迎文字" oninput="updateWelcomeText(this.value)"></textarea>
+                            </div>
+
+                            <!-- Contact Card Image -->
+                            <div class="pt-4 border-t border-gray-200">
+                                <h4 class="font-bold mb-3">联系我卡片图片</h4>
+                                <div class="clay-card p-4 flex items-center gap-4 bg-white">
+                                    <div class="w-20 h-12 rounded bg-gray-200 overflow-hidden shadow-inner clay-frame shrink-0">
+                                         <img id="settings-contact-preview" src="uploads/contact_qr_banner.png" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="font-bold text-sm truncate">当前展示图片</p>
+                                        <p class="text-xs text-clay-subtext">建议尺寸: 横向长图</p>
+                                    </div>
+                                    <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl text-xs font-bold cursor-pointer hover:brightness-110 shrink-0">
+                                        更换 <input type="file" accept="image/*" class="hidden" onchange="uploadFile(this.files[0], 'image', (url) => { 
+                                            updateHomepageConfig('contactImage', url);
+                                            const preview = document.getElementById('settings-contact-preview');
+                                            if(preview) preview.src = url;
+                                        }); this.value='';">
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Save Config Button -->
+                            <div class="pt-4 border-t border-gray-200">
+                                <button onclick="saveHomepageConfigManual()" class="clay-btn w-full py-3 bg-green-500 text-white rounded-xl font-bold hover:brightness-110 flex items-center justify-center gap-2">
+                                    <i class="ph-bold ph-floppy-disk text-lg"></i> 保存配置
+                                </button>
+                            </div>
+                        </div>
+        
+                        <!-- Portfolio Tab -->
+                        <div id="settings-portfolio" class="settings-content hidden space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-2xl font-black">产品管理</h3>
+                                <button onclick="addPortfolioItem()" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm">+ 新增产品</button>
+                            </div>
+                            <div id="settings-portfolio-list" class="space-y-4">
+                                <!-- JS Rendered -->
+                            </div>
+                        </div>
+        
+                        <!-- Videos Tab -->
+                        <div id="settings-videos" class="settings-content hidden space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-2xl font-black">视频管理</h3>
+                                <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm cursor-pointer">
+                                    + 上传视频 <input type="file" accept="video/*" class="hidden" onchange="handleVideoUpload(this.files[0]); this.value='';">
+                                </label>
+                            </div>
+                            <div id="settings-videos-list" class="grid grid-cols-2 gap-4">
+                                <!-- JS Rendered -->
+                            </div>
+                        </div>
+                        
+                         <!-- Gallery Tab -->
+                        <div id="settings-gallery" class="settings-content hidden space-y-6">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h3 class="text-2xl font-black">图片管理</h3>
+                                    <p class="text-xs text-gray-500 mt-1">💡 批量上传后，点击图片下方的按钮可切换分类和编辑标题</p>
+                                </div>
+                                <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm cursor-pointer hover:brightness-110 transition-all">
+                                    + 批量上传 <input type="file" accept="image/*" multiple class="hidden" onchange="uploadGalleryImages(this.files)">
+                                </label>
+                            </div>
+                            <div id="settings-gallery-list" class="grid grid-cols-4 gap-4">
+                                <!-- JS Rendered -->
+                            </div>
+                        </div>
+        
+                        <!-- Articles Tab -->
+                        <div id="settings-articles" class="settings-content hidden space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-2xl font-black">文章管理</h3>
+                                <button onclick="addArticleItem()" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm">+ 新增文章</button>
+                            </div>
+                            <div id="settings-articles-list" class="space-y-4">
+                                <!-- JS Rendered -->
+                            </div>
+                        </div>
+
+                        <!-- Certificates Tab -->
+                        <div id="settings-certificates" class="settings-content hidden space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-2xl font-black">证书管理</h3>
+                                <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm cursor-pointer">
+                                    + 上传证书 <input type="file" accept="image/*" multiple class="hidden" onchange="uploadCertificateImages(this.files)">
+                                </label>
+                            </div>
+                            <div id="settings-certificates-list" class="grid grid-cols-4 gap-4">
+                                <!-- JS Rendered -->
+                            </div>
+                        </div>
+        
+                        <!-- Tools Tab -->
+                        <div id="settings-tools" class="settings-content hidden space-y-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-2xl font-black">工具管理</h3>
+                                <button onclick="addToolItem()" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm">+ 新增工具</button>
+                            </div>
+                            <div id="settings-tools-list" class="space-y-4">
+                                <!-- JS Rendered -->
+                            </div>
+                        </div>
+        
+                        <!-- Digital Avatar Tab -->
+                        <div id="settings-avatar" class="settings-content hidden space-y-6">
+                            <h3 class="text-2xl font-black mb-4">数字分身设置</h3>
+                            
+                            <div class="clay-card p-6 bg-white/50 space-y-6">
+                                <div>
+                                    <label class="block font-bold mb-2 text-clay-text">数字分身名字</label>
+                                    <p class="text-sm text-clay-subtext mb-3">自定义数字分身的名字</p>
+                                    <input type="text" id="avatar-name" class="clay-input w-full px-4 py-3" placeholder="织言者" value="织言者">
+                                    <button onclick="saveAvatarName()" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm mt-2">保存</button>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2 text-clay-text">数字分身头像</label>
+                                    <p class="text-sm text-clay-subtext mb-3">上传一张图片作为数字分身的头像（建议正方形）</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-20 h-20 rounded-full border-4 border-gold-400 overflow-hidden bg-gray-100">
+                                            <img id="avatar-preview" src="/logo.png" alt="头像预览" class="w-full h-full object-cover">
+                                        </div>
+                                        <label class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm cursor-pointer">
+                                            更换头像 <input type="file" accept="image/*" class="hidden" onchange="uploadAvatarImage(this.files[0])">
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2 text-clay-text">打招呼文本</label>
+                                    <p class="text-sm text-clay-subtext mb-3">访客打开对话窗口时，数字分身的第一句话</p>
+                                    <textarea id="avatar-greeting" rows="3" class="clay-input w-full px-4 py-3 resize-none" placeholder="你好！我是织言者，主人的数字分身。有什么想聊的吗？"></textarea>
+                                    <button onclick="saveAvatarGreeting()" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm mt-2">保存</button>
+                                </div>
+                            </div>
+                            
+                            <div class="clay-card p-6 bg-white/50 space-y-6">
+                                <h4 class="font-bold text-lg mb-2">LLM接口配置</h4>
+                                <p class="text-sm text-clay-subtext mb-4">配置大语言模型API，让数字分身能够智能回答问题</p>
+                                
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm mb-4">
+                                    <p class="font-bold text-yellow-800 mb-2">⚠️ 重要提示</p>
+                                    <p class="text-yellow-700">Vercel环境变量不适用于前端代码！请直接在下方填写API配置，配置会保存在浏览器本地存储中。</p>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2 text-clay-text">API端点 (Endpoint)</label>
+                                    <input type="text" id="avatar-api-endpoint" class="clay-input w-full px-4 py-3" placeholder="留空使用默认服务" value="">
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2 text-clay-text">API密钥 (API Key)</label>
+                                    <input type="text" id="avatar-api-key" class="clay-input w-full px-4 py-3" placeholder="留空使用默认服务（推荐）" value="">
+                                    <p class="text-xs text-clay-subtext mt-1">留空将使用后端代理服务（安全）。如需使用自己的key，可在 <a href="https://www.modelscope.cn/my/myaccesstoken" target="_blank" class="text-blue-500 underline">ModelScope控制台</a> 获取</p>
+                                </div>
+                                
+                                <div>
+                                    <label class="block font-bold mb-2 text-clay-text">模型名称 (Model)</label>
+                                    <input type="text" id="avatar-model" class="clay-input w-full px-4 py-3" placeholder="Qwen/Qwen3-14B" value="Qwen/Qwen3-14B">
+                                </div>
+                                
+                                <button onclick="saveAvatarAPIConfig()" class="clay-btn px-6 py-3 bg-clay-blue text-white rounded-xl font-bold">保存API配置</button>
+                                
+                                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm">
+                                    <p class="font-bold text-blue-800 mb-2">💡 使用说明</p>
+                                    <p class="text-blue-700 mb-2">1. 上方已预填默认配置，直接点击"保存API配置"即可使用</p>
+                                    <p class="text-blue-700 mb-2">2. 配置保存在浏览器本地，只对当前浏览器有效</p>
+                                    <p class="text-blue-700">3. 系统提示词已内置"织言者"人格设定，无需额外配置</p>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Custom Cards Tab -->
+                        <div id="settings-custom-cards" class="settings-content hidden space-y-6">
+                            <h3 class="text-2xl font-black mb-4">云文档卡片设置</h3>
+                            <p class="text-clay-subtext mb-6">自定义首页的3个云文档卡片，可以链接到飞书、腾讯文档等云端文档</p>
+                            
+                            <!-- 卡片1 -->
+                            <div class="clay-card p-6 bg-white/50 space-y-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-lg text-clay-text">📁 卡片 1</h4>
+                                    <button onclick="previewCustomCard(0)" class="text-sm text-blue-500 hover:text-blue-700 font-bold">
+                                        <i class="ph-bold ph-eye mr-1"></i>预览
+                                    </button>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">卡片标题</label>
+                                        <input type="text" id="card-1-title" class="clay-input w-full px-3 py-2 text-sm" placeholder="作品集云文档" value="作品集云文档">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">图标 (Emoji或图片，可选)</label>
+                                        <div class="flex gap-2 items-center mb-2">
+                                            <input type="text" id="card-1-icon" class="clay-input flex-1 px-3 py-2 text-sm" placeholder="输入Emoji或上传图片" value="" maxlength="500">
+                                            <label class="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-xl cursor-pointer transition-all hover:scale-110 shadow-lg group" title="上传图标">
+                                                <i class="ph-bold ph-image text-white text-xl group-hover:scale-110 transition-transform"></i>
+                                                <input type="file" accept="image/*" class="hidden" onchange="uploadCardIcon(0, this.files[0])">
+                                            </label>
+                                        </div>
+                                        <p class="text-xs text-clay-subtext">留空不显示图标，可输入Emoji或上传图片（建议正方形，128x128px）</p>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">描述文字</label>
+                                        <input type="text" id="card-1-desc" class="clay-input w-full px-3 py-2 text-sm" placeholder="点击查看完整作品" value="点击查看完整作品">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">跳转链接 (飞书/腾讯文档等)</label>
+                                        <input type="url" id="card-1-link" class="clay-input w-full px-3 py-2 text-sm" placeholder="https://your-doc-link.com" value="#">
+                                        <p class="text-xs text-clay-subtext mt-1">粘贴你的云文档分享链接</p>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">背景图片 URL（可选）</label>
+                                        <div class="flex gap-2">
+                                            <input type="text" id="card-1-bg-image" class="clay-input flex-1 px-3 py-2 text-sm" placeholder="留空使用渐变色">
+                                            <label class="clay-btn px-3 py-2 bg-clay-blue text-white rounded-xl font-bold text-xs cursor-pointer whitespace-nowrap">
+                                                上传 <input type="file" accept="image/*" class="hidden" onchange="uploadCardBackground(0, this.files[0])">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">背景渐变色（backgroundImage为空时生效）</label>
+                                        <input type="text" id="card-1-bg-color" class="clay-input w-full px-3 py-2 text-sm font-mono" placeholder="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" value="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                                        <div class="flex gap-2 mt-2 flex-wrap">
+                                            <button onclick="setCardGradient(0, 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">紫色</button>
+                                            <button onclick="setCardGradient(0, 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">粉红</button>
+                                            <button onclick="setCardGradient(0, 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">蓝色</button>
+                                            <button onclick="setCardGradient(0, 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">绿色</button>
+                                            <button onclick="setCardGradient(0, 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)">橙色</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">遮罩透明度 (0-1)</label>
+                                        <input type="number" id="card-1-opacity" class="clay-input w-full px-3 py-2 text-sm" min="0" max="1" step="0.1" value="0.3" placeholder="0.3">
+                                        <p class="text-xs text-clay-subtext mt-1">0=完全透明，1=完全不透明</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">文字颜色</label>
+                                        <div class="flex gap-2 items-center">
+                                            <input type="color" id="card-1-text-color" class="w-8 h-8 rounded-lg cursor-pointer border-2 border-gray-300 hover:border-blue-500 transition-colors" value="#ffffff" onchange="document.getElementById('card-1-text-color-input').value=this.value" title="点击选择颜色">
+                                            <input type="text" id="card-1-text-color-input" class="clay-input flex-1 px-3 py-2 text-sm font-mono" value="#ffffff" placeholder="#ffffff" onchange="document.getElementById('card-1-text-color').value=this.value" oninput="this.value=this.value.toUpperCase()">
+                                            <button onclick="document.getElementById('card-1-text-color').value='#ffffff'; document.getElementById('card-1-text-color-input').value='#ffffff';" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-lg text-xs font-bold transition-colors flex items-center justify-center" title="重置为白色">
+                                                <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-clay-subtext mt-1">💡 点击色块选择颜色，或输入代码（如#FFD700金色）</p>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="saveCustomCard(0)" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm w-full">
+                                    <i class="ph-bold ph-floppy-disk mr-2"></i>保存卡片1
+                                </button>
+                            </div>
+                            
+                            <!-- 卡片2 -->
+                            <div class="clay-card p-6 bg-white/50 space-y-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-lg text-clay-text">🎬 卡片 2</h4>
+                                    <button onclick="previewCustomCard(1)" class="text-sm text-blue-500 hover:text-blue-700 font-bold">
+                                        <i class="ph-bold ph-eye mr-1"></i>预览
+                                    </button>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">卡片标题</label>
+                                        <input type="text" id="card-2-title" class="clay-input w-full px-3 py-2 text-sm" placeholder="AI治愈视频作品" value="AI治愈视频作品">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">图标 (Emoji或图片，可选)</label>
+                                        <div class="flex gap-2 items-center mb-2">
+                                            <input type="text" id="card-2-icon" class="clay-input flex-1 px-3 py-2 text-sm" placeholder="输入Emoji或上传图片" value="" maxlength="500">
+                                            <label class="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-xl cursor-pointer transition-all hover:scale-110 shadow-lg group" title="上传图标">
+                                                <i class="ph-bold ph-image text-white text-xl group-hover:scale-110 transition-transform"></i>
+                                                <input type="file" accept="image/*" class="hidden" onchange="uploadCardIcon(1, this.files[0])">
+                                            </label>
+                                        </div>
+                                        <p class="text-xs text-clay-subtext">留空不显示图标，可输入Emoji或上传图片（建议正方形，128x128px）</p>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">描述文字</label>
+                                        <input type="text" id="card-2-desc" class="clay-input w-full px-3 py-2 text-sm" placeholder="点击查看视频作品" value="点击查看视频作品">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">跳转链接</label>
+                                        <input type="url" id="card-2-link" class="clay-input w-full px-3 py-2 text-sm" placeholder="https://your-doc-link.com" value="#">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">背景图片 URL（可选）</label>
+                                        <div class="flex gap-2">
+                                            <input type="text" id="card-2-bg-image" class="clay-input flex-1 px-3 py-2 text-sm" placeholder="留空使用渐变色">
+                                            <label class="clay-btn px-3 py-2 bg-clay-blue text-white rounded-xl font-bold text-xs cursor-pointer whitespace-nowrap">
+                                                上传 <input type="file" accept="image/*" class="hidden" onchange="uploadCardBackground(1, this.files[0])">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">背景渐变色</label>
+                                        <input type="text" id="card-2-bg-color" class="clay-input w-full px-3 py-2 text-sm font-mono" placeholder="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" value="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+                                        <div class="flex gap-2 mt-2 flex-wrap">
+                                            <button onclick="setCardGradient(1, 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">紫色</button>
+                                            <button onclick="setCardGradient(1, 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">粉红</button>
+                                            <button onclick="setCardGradient(1, 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">蓝色</button>
+                                            <button onclick="setCardGradient(1, 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">绿色</button>
+                                            <button onclick="setCardGradient(1, 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)">橙色</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">遮罩透明度 (0-1)</label>
+                                        <input type="number" id="card-2-opacity" class="clay-input w-full px-3 py-2 text-sm" min="0" max="1" step="0.1" value="0.3" placeholder="0.3">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">文字颜色</label>
+                                        <div class="flex gap-2 items-center">
+                                            <input type="color" id="card-2-text-color" class="w-8 h-8 rounded-lg cursor-pointer border-2 border-gray-300 hover:border-blue-500 transition-colors" value="#ffffff" onchange="document.getElementById('card-2-text-color-input').value=this.value" title="点击选择颜色">
+                                            <input type="text" id="card-2-text-color-input" class="clay-input flex-1 px-3 py-2 text-sm font-mono" value="#ffffff" placeholder="#ffffff" onchange="document.getElementById('card-2-text-color').value=this.value" oninput="this.value=this.value.toUpperCase()">
+                                            <button onclick="document.getElementById('card-2-text-color').value='#ffffff'; document.getElementById('card-2-text-color-input').value='#ffffff';" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-lg text-xs font-bold transition-colors flex items-center justify-center" title="重置为白色">
+                                                <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-clay-subtext mt-1">💡 点击色块选择颜色，或输入代码（如#FFD700金色）</p>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="saveCustomCard(1)" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm w-full">
+                                    <i class="ph-bold ph-floppy-disk mr-2"></i>保存卡片2
+                                </button>
+                            </div>
+                            
+                            <!-- 卡片3 -->
+                            <div class="clay-card p-6 bg-white/50 space-y-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-lg text-clay-text">🏆 卡片 3</h4>
+                                    <button onclick="previewCustomCard(2)" class="text-sm text-blue-500 hover:text-blue-700 font-bold">
+                                        <i class="ph-bold ph-eye mr-1"></i>预览
+                                    </button>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">卡片标题</label>
+                                        <input type="text" id="card-3-title" class="clay-input w-full px-3 py-2 text-sm" placeholder="证书云文档" value="证书云文档">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">图标 (Emoji或图片，可选)</label>
+                                        <div class="flex gap-2 items-center mb-2">
+                                            <input type="text" id="card-3-icon" class="clay-input flex-1 px-3 py-2 text-sm" placeholder="输入Emoji或上传图片" value="" maxlength="500">
+                                            <label class="w-10 h-10 flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-xl cursor-pointer transition-all hover:scale-110 shadow-lg group" title="上传图标">
+                                                <i class="ph-bold ph-image text-white text-xl group-hover:scale-110 transition-transform"></i>
+                                                <input type="file" accept="image/*" class="hidden" onchange="uploadCardIcon(2, this.files[0])">
+                                            </label>
+                                        </div>
+                                        <p class="text-xs text-clay-subtext">留空不显示图标，可输入Emoji或上传图片（建议正方形，128x128px）</p>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">描述文字</label>
+                                        <input type="text" id="card-3-desc" class="clay-input w-full px-3 py-2 text-sm" placeholder="点击查看证书" value="点击查看证书">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">跳转链接</label>
+                                        <input type="url" id="card-3-link" class="clay-input w-full px-3 py-2 text-sm" placeholder="https://your-doc-link.com" value="#">
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">背景图片 URL（可选）</label>
+                                        <div class="flex gap-2">
+                                            <input type="text" id="card-3-bg-image" class="clay-input flex-1 px-3 py-2 text-sm" placeholder="留空使用渐变色">
+                                            <label class="clay-btn px-3 py-2 bg-clay-blue text-white rounded-xl font-bold text-xs cursor-pointer whitespace-nowrap">
+                                                上传 <input type="file" accept="image/*" class="hidden" onchange="uploadCardBackground(2, this.files[0])">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="md:col-span-2">
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">背景渐变色</label>
+                                        <input type="text" id="card-3-bg-color" class="clay-input w-full px-3 py-2 text-sm font-mono" placeholder="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" value="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">
+                                        <div class="flex gap-2 mt-2 flex-wrap">
+                                            <button onclick="setCardGradient(2, 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">紫色</button>
+                                            <button onclick="setCardGradient(2, 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">粉红</button>
+                                            <button onclick="setCardGradient(2, 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">蓝色</button>
+                                            <button onclick="setCardGradient(2, 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">绿色</button>
+                                            <button onclick="setCardGradient(2, 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)')" class="px-3 py-1 rounded-lg text-xs font-bold text-white" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)">橙色</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">遮罩透明度 (0-1)</label>
+                                        <input type="number" id="card-3-opacity" class="clay-input w-full px-3 py-2 text-sm" min="0" max="1" step="0.1" value="0.3" placeholder="0.3">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block font-bold mb-2 text-clay-text text-sm">文字颜色</label>
+                                        <div class="flex gap-2 items-center">
+                                            <input type="color" id="card-3-text-color" class="w-8 h-8 rounded-lg cursor-pointer border-2 border-gray-300 hover:border-blue-500 transition-colors" value="#ffffff" onchange="document.getElementById('card-3-text-color-input').value=this.value" title="点击选择颜色">
+                                            <input type="text" id="card-3-text-color-input" class="clay-input flex-1 px-3 py-2 text-sm font-mono" value="#ffffff" placeholder="#ffffff" onchange="document.getElementById('card-3-text-color').value=this.value" oninput="this.value=this.value.toUpperCase()">
+                                            <button onclick="document.getElementById('card-3-text-color').value='#ffffff'; document.getElementById('card-3-text-color-input').value='#ffffff';" class="w-8 h-8 bg-gray-200 hover:bg-gray-300 rounded-lg text-xs font-bold transition-colors flex items-center justify-center" title="重置为白色">
+                                                <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+                                            </button>
+                                        </div>
+                                        <p class="text-xs text-clay-subtext mt-1">💡 点击色块选择颜色，或输入代码（如#FFD700金色）</p>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="saveCustomCard(2)" class="clay-btn px-4 py-2 bg-clay-blue text-white rounded-xl font-bold text-sm w-full">
+                                    <i class="ph-bold ph-floppy-disk mr-2"></i>保存卡片3
+                                </button>
+                            </div>
+                            
+                            <!-- 批量保存按钮 -->
+                            <div class="clay-card p-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-1">保存所有卡片</h4>
+                                        <p class="text-sm opacity-90">一键保存所有3个卡片的配置</p>
+                                    </div>
+                                    <button onclick="saveAllCustomCards()" class="clay-btn px-6 py-3 bg-white text-blue-600 rounded-xl font-bold hover:bg-gray-100">
+                                        <i class="ph-bold ph-floppy-disk mr-2"></i>全部保存
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+        
+                        <!-- Deploy Tab -->
+                        <div id="settings-deploy" class="settings-content hidden space-y-8">
+                            <h3 class="text-2xl font-black mb-2">发布上线</h3>
+                            
+                            <div class="clay-card p-6 bg-white/50">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-500 shrink-0">
+                                        <i class="ph-fill ph-cloud-arrow-up text-2xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-bold text-lg mb-1">保存并发布</h4>
+                                        <p class="text-sm text-gray-500 mb-4">
+                                            <span class="text-orange-600 font-bold">⚠️ 重要：请在本地环境使用此功能！</span><br>
+                                            点击下方按钮将：<br>
+                                            1. 保存当前所有配置到 config.json<br>
+                                            2. 提交并推送到 GitHub<br>
+                                            3. 触发 Vercel 自动部署
+                                        </p>
+                                        <div class="flex gap-3">
+                                            <button id="btn-deploy" onclick="deployWebsite()" class="clay-btn px-6 py-3 bg-clay-blue text-white rounded-xl font-bold hover:bg-blue-500 transition-all flex items-center gap-2">
+                                                <i class="ph-bold ph-rocket-launch"></i> 保存并发布
+                                            </button>
+                                            <button onclick="downloadConfig()" class="clay-btn px-6 py-3 bg-green-500 text-white rounded-xl font-bold hover:bg-green-600 transition-all flex items-center gap-2">
+                                                <i class="ph-bold ph-download-simple"></i> 下载配置
+                                            </button>
+                                        </div>
+                                        <div id="deploy-status" class="mt-4 text-sm font-bold hidden">
+                                            <!-- Status Message -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+        
+                            <div class="clay-card p-6 bg-white/50">
+                                 <h4 class="font-bold text-lg mb-3">操作日志</h4>
+                                 <div id="deploy-logs" class="bg-gray-900 text-green-400 font-mono text-xs p-4 rounded-xl h-32 overflow-y-auto">
+                                     <p class="opacity-50">> 等待指令...</p>
+                                 </div>
+                            </div>
+                        </div>
+        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Modal -->
+            <div id="video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-md opacity-0 transition-opacity duration-300">
+                <div class="w-full max-w-5xl p-4 relative">
+                    <button onclick="closeVideo()" class="absolute top-6 right-6 z-50 text-white bg-black/40 hover:bg-clay-blue p-2 rounded-full transition-all backdrop-blur-sm border border-white/20">
+                        <i class="ph-bold ph-x text-2xl"></i>
+                    </button>
+                    <div class="aspect-video bg-black rounded-2xl shadow-2xl overflow-hidden relative clay-card">
+                         <div class="absolute inset-0 flex items-center justify-center text-white/50 flex-col gap-4">
+                             <i class="ph-duotone ph-film-strip text-6xl"></i>
+                             <p>视频播放演示容器</p>
+                         </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Audio Element -->
+        <!-- Scripts -->
+        <script src="api-config.js"></script>
+        <script src="homepage.js?v=3" defer></script>
+        <script src="digital-avatar.js" defer></script>
+        <script src="coze-api-patch.js"></script>
+    </body>
+</html>

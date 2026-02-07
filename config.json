@@ -1,0 +1,232 @@
+{
+    "backgroundColor": "#0A0A0A",
+    "backgroundImage": "/uploads/3.主背景动图.gif",
+    "portalBackgroundImage": "",
+    "backgroundSize": "cover",
+    "avatar": "/uploads/1.头像.jpg",
+    "contactInfo": [
+        {
+            "label": "邮箱 Email",
+            "value": "wujing9988@gmail.com"
+        },
+        {
+            "label": "微信",
+            "value": "15620695416"
+        },
+        {
+            "label": "小红书",
+            "value": "爱AI爱追剧的Jjanet"
+        }
+    ],
+    "introText": [
+        "9年互联网深耕经验。",
+        "我不止是策略的制定者，更是AI产品赋能的实践者。",
+        "擅长用AI Agent与自动化流重构业务逻辑，将传统的'重运营'转化为'轻快灵'的产品驱动增长。"
+    ],
+    "contactImage": "/uploads/1.头像.jpg",
+    "fluidSettings": {
+        "SIM_RESOLUTION": 128,
+        "DYE_RESOLUTION": 1024,
+        "CAPTURE_RESOLUTION": 512,
+        "DENSITY_DISSIPATION": 1,
+        "VELOCITY_DISSIPATION": 0.2,
+        "PRESSURE": 0.8,
+        "PRESSURE_ITERATIONS": 20,
+        "CURL": 30,
+        "SPLAT_RADIUS": 0.25,
+        "SPLAT_FORCE": 6000,
+        "SHADING": true,
+        "COLORFUL": true,
+        "COLOR_UPDATE_SPEED": 10,
+        "PAUSED": false,
+        "BACK_COLOR": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+        },
+        "TRANSPARENT": true,
+        "BACK_MODE": "cover",
+        "BLOOM": true,
+        "BLOOM_ITERATIONS": 8,
+        "BLOOM_RESOLUTION": 256,
+        "BLOOM_INTENSITY": 0.5006536415002774,
+        "BLOOM_THRESHOLD": 0.8231831496117582,
+        "BLOOM_SOFT_KNEE": 0.7,
+        "SUNRAYS": true,
+        "SUNRAYS_RESOLUTION": 196,
+        "SUNRAYS_WEIGHT": 1
+    },
+    "music": {
+        "src": "/uploads/5d6b940f-9a27-4a38-9c15-f8b2f87e84dc_1770271498.m4a",
+        "title": "nova赞歌",
+        "artist": "Unknown"
+    },
+    "portfolio": [
+        {
+            "title": "AI你的财经规划大师",
+            "link": "https://ai-711289856787.us-west1.run.app/",
+            "desc": "【AI定制你的财经未来 | 3分钟解锁专属报告】为财经学子制定专属报告|引流，销售可给学生做专业职业规划。",
+            "tag": "Web App",
+            "color": "bg-pink-500",
+            "emoji": "🎯"
+        },
+        {
+            "title": "沉浸式金融体验营",
+            "link": "https://696e487422f0831e24e81ede--effulgent-gelato-57d643.netlify.app/",
+            "desc": "使用Cursor (AI Coding)全栈开发交互式Web关卡。融合心理学心流理论、设计'闯关-即时反馈-奖励'闭环体验。",
+            "tag": "Web Game",
+            "color": "bg-cyan-500",
+            "emoji": "🎮"
+        },
+        {
+            "title": "AI销冠助手",
+            "link": "#",
+            "desc": "利用Coze + RAG技术打通飞书知识库。清洗10000+条高频问答数据，通过企微机器人实现7x24h智能响应。销售响应时间压缩至秒级，客户转化周期缩短60%。",
+            "tag": "AI Agent",
+            "color": "bg-purple-500",
+            "emoji": "🤖"
+        }
+    ],
+    "videos": [],
+    "gallery": [],
+    "certificates": [],
+    "tools": [
+        {
+            "title": "Gemini AI Studio",
+            "desc": "Google AI开发平台",
+            "link": "https://aistudio.google.com/apps",
+            "icon": "ph-google-logo",
+            "color": "bg-blue-500"
+        },
+        {
+            "title": "Kimi",
+            "desc": "月之暗面AI助手",
+            "link": "https://www.kimi.com",
+            "icon": "ph-robot",
+            "color": "bg-purple-500"
+        },
+        {
+            "title": "即梦",
+            "desc": "AI视频生成工具",
+            "link": "https://jimeng.jianying.com",
+            "icon": "ph-film-strip",
+            "color": "bg-pink-500"
+        },
+        {
+            "title": "Coze",
+            "desc": "AI应用搭建平台",
+            "link": "https://www.coze.cn/studio",
+            "icon": "ph-robot",
+            "color": "bg-cyan-500"
+        },
+        {
+            "title": "NotebookLM",
+            "desc": "Google AI笔记工具",
+            "link": "https://notebooklm.google.com/",
+            "icon": "ph-notebook",
+            "color": "bg-green-500"
+        },
+        {
+            "title": "飞书多维表格",
+            "desc": "数据管理与分析",
+            "link": "https://www.feishu.cn/product/base",
+            "icon": "ph-table",
+            "color": "bg-blue-600"
+        }
+    ],
+    "articles": [
+        {
+            "title": "实战篇|AI工具在运营中的提效指南",
+            "link": "https://my.feishu.cn/wiki/JgvMwawQHiQqr1kyg6mcAQ59nuY?from=from_parent_docx",
+            "desc": "管培生培训材料"
+        },
+        {
+            "title": "吴晶的AI手册",
+            "link": "https://my.feishu.cn/docx/EGardvKWdoCxFFx9i03c4vUAnxf?from=from_parent_docx",
+            "desc": "个人AI探索记录"
+        }
+    ],
+    "welcomeText": "欢迎来到Janet的AI作品空间！🚀",
+    "settingsPasswordHash": "",
+    "digitalAvatar": {
+        "name": "Janet AI助手",
+        "avatar": "/uploads/1.头像.jpg",
+        "greeting": "哈喽你好呀！！欢迎来到Janet的作品空间！😄 我是Janet的AI数字分身，超开心见到你！！！想了解Janet的AI实战项目吗？还是想聊聊AI在运营中的应用？随便聊什么都好呀！！！哈哈哈哈",
+        "apiEndpoint": "https://api.coze.cn/v1/chat",
+        "apiKey": "",
+        "model": ""
+    },
+    "customCards": [
+        {
+            "title": "作品集云文档",
+            "icon": "",
+            "desc": "点击查看完整作品",
+            "link": "https://my.feishu.cn/wiki/JgvMwawQHiQqr1kyg6mcAQ59nuY?from=from_parent_docx",
+            "backgroundImage": "/uploads/5.背景图（背面）.jpg",
+            "backgroundColor": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            "opacity": 0.3,
+            "textColor": "#ffffff"
+        },
+        {
+            "title": "AI治愈视频作品",
+            "icon": "",
+            "desc": "点击查看视频作品",
+            "link": "https://www.xiaohongshu.com/user/profile/5b120a3511be1071c6e3a623",
+            "backgroundImage": "/uploads/4.静态背景图.jpg",
+            "backgroundColor": "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+            "opacity": 0.3,
+            "textColor": "#ffffff"
+        },
+        {
+            "title": "证书云文档",
+            "icon": "",
+            "desc": "点击查看证书",
+            "link": "https://my.feishu.cn/docx/EGardvKWdoCxFFx9i03c4vUAnxf?from=from_parent_docx",
+            "backgroundImage": "/uploads/7.证书云文档.jpg",
+            "backgroundColor": "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+            "opacity": 0.3,
+            "textColor": "#ffffff"
+        }
+    ],
+    "skills": {
+        "ai": [
+            {
+                "name": "RAG",
+                "desc": "检索增强生成"
+            },
+            {
+                "name": "Prompt Engineering",
+                "desc": "提示词工程"
+            },
+            {
+                "name": "Vibe Coding",
+                "desc": "AI辅助编程"
+            },
+            {
+                "name": "AI Agent Development",
+                "desc": "AI智能体开发"
+            }
+        ],
+        "operations": [
+            {
+                "name": "Growth Hacking",
+                "desc": "增长黑客"
+            },
+            {
+                "name": "Product Management",
+                "desc": "产品管理"
+            },
+            {
+                "name": "User Operations",
+                "desc": "用户运营"
+            }
+        ],
+        "tech": [
+            {
+                "name": "Web Development",
+                "desc": "Web开发"
+            }
+        ]
+    },
+    "lastUpdated": 1770358443613
+}
